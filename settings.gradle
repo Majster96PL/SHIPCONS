@@ -1,1 +1,3 @@
 rootProject.name = 'SHIPCONS'
+
+include 'api-gateway'
