@@ -14,3 +14,12 @@ dependencyManagement {
         mavenBom "org.springframework.cloud:spring-cloud-dependencies:${springCloudVersion}"
     }
 }
+
+bootJar {
+    enabled = true
+    mainClass = 'pl.piosoft.apigateway.ApiGateWayApplication'
+}
+
+jar {
+    enabled = true
+}
