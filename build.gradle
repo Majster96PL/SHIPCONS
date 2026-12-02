@@ -1,4 +1,4 @@
-import org.springframework.boot.gradle.tasks.run.BootRun;
+import org.springframework.boot.gradle.tasks.run.BootRun
 
 plugins {
     id 'org.springframework.boot' version '4.2.0' apply false
@@ -42,6 +42,21 @@ subprojects {
     bootRun {
         systemProperty 'spring.profiles.active',
                 findProperty('profile') ?: 'localhost'
+    }
+
+    tasks.register('bootRunDocker', BootRun) {
+        group = 'application'
+        systemProperty('spring.profiles.active', 'docker')
+    }
+
+    tasks.register('bootRunPreProd', BootRun) {
+        group = 'application'
+        systemProperty 'spring.profiles.active', 'pre-prod'
+    }
+
+    tasks.register('bootRunProd', BootRun)  {
+        group = 'application'
+        systemProperty 'spring.profiles.active', 'prod'
     }
 
     tasks.named('test') {

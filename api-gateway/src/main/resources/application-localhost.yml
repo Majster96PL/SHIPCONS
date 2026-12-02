@@ -1,0 +1,7 @@
+spring:
+  config:
+    activate:
+      on-profile: localhost
+
+server:
+  port: 8080

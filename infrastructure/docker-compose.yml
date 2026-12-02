@@ -1,0 +1,17 @@
+name: SHIPCONS
+
+services:
+
+  api-gateway:
+    build:
+      context: ..
+      dockerfile: infrastructure/api-gateway/Dockerfile
+    container_name: api-gateway
+    ports:
+    - "9080:9080"
+    networks:
+      - shipcons-network
+
+networks:
+  shipcons-network:
+    driver: bridge

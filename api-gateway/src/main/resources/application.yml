@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: api-gateway
+  profiles:
+    active: localhost
+
+
+server:
+  servlet:
+    context-path: /v1
