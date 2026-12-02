@@ -17,7 +17,7 @@ dependencyManagement {
 
 bootJar {
     enabled = true
-    mainClass = 'pl.piosoft.apigateway.ApiGateWayApplication'
+    mainClass = 'pl.piosoft.apigateway.ApiGatewayApplication'
 }
 
 jar {
