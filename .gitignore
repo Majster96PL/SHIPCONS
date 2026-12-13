@@ -6,6 +6,9 @@ build/
 !gradle/wrapper/gradle-wrapper.properties
 *.secret
 *.encrypted
+.env
+.env.*
+!.env.example
 
 ### IntelliJ IDEA ###
 .idea/
