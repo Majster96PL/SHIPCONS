@@ -12,6 +12,21 @@ services:
     networks:
       - shipcons-network
 
+  keycloak:
+    build:
+      context: ..
+      dockerfile: infrastructure/keycloak/Dockerfile
+    container_name: keycloak
+    restart: unless-stopped
+    command: start-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${KEYCLOAK_ADMIN_USERNAME:?}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:?}
+    ports:
+      - "8100:8080"
+    networks:
+      - shipcons-network
+
 networks:
   shipcons-network:
     driver: bridge
